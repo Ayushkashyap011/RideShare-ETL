@@ -1,0 +1,55 @@
+erDiagram
+    dim_datetime ||--o{ fact_trips : "datetime_key"
+    dim_zone ||--o{ fact_trips : "pickup_zone_id"
+    dim_zone ||--o{ fact_trips : "dropoff_zone_id"
+    dim_payment_type ||--o{ fact_trips : "payment_type_id"
+
+    dim_datetime {
+        INTEGER datetime_key PK
+        TEXT pickup_date
+        INTEGER year
+        INTEGER month
+        INTEGER day
+        INTEGER hour
+        INTEGER day_of_week
+        TEXT day_name
+        INTEGER is_weekend
+    }
+
+    dim_zone {
+        INTEGER zone_id PK
+        TEXT borough
+        TEXT zone_name
+        TEXT service_zone
+    }
+
+    dim_payment_type {
+        INTEGER payment_type_id PK
+        TEXT payment_name
+    }
+
+    fact_trips {
+        INTEGER trip_id PK
+        INTEGER datetime_key FK
+        INTEGER pickup_zone_id FK
+        INTEGER dropoff_zone_id FK
+        INTEGER payment_type_id FK
+        TEXT pickup_date
+        INTEGER passenger_count
+        REAL trip_distance
+        REAL trip_duration_minutes
+        REAL avg_speed_mph
+        REAL fare_amount
+        REAL tip_amount
+        REAL total_amount
+    }
+
+    agg_hourly_borough_revenue {
+        TEXT pickup_date PK
+        INTEGER pickup_hour PK
+        TEXT borough PK
+        INTEGER trip_count
+        REAL total_revenue
+        REAL avg_fare
+        REAL avg_distance
+    }
